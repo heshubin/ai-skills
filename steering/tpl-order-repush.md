@@ -38,6 +38,14 @@ TPL 订单已写入且停在 APPROVED(1)，yami 订单未创建，物流记录�
 
 单独搜 traceId 或 spanId 在 `k8s-central-tpl-service-log-*` 会 0 命中，**0 命中不代表日志不存在**。
 
+## 排查 API 创单报 75019（2026-12-10 lasfit 反馈「系统异常」）
+
+- 当前 API 创单走 `commonCreateOrderV2 → OrderWriteService.createOrderInTransaction`（OP-39636，10/08 起），不再走上文的 `callPurchaseCreateOrder`。整个创单在一个事务里，SO 失败就全部回滚，`wh_tpl_order_info` / `wh_tpl_order_log` 里不留失败记录，失败次数只能从日志统计。
+- 响应 `messageId=75019` + `zhError=系统异常`：SO `/so/order/third/submit/physical/v2` 返回 success=false、body=null，TPL 在 `CommonService.dealOrderResponse` 套上 75019 并透传 SO 的文案。真正原因在 central-so-service `submitThirdOrderV2 → submitV2` 流水线里的未捕获异常，要查 `k8s-central-so-service-log-*`。
+- 统计 TPL 侧失败：`match_phrase "create purchase order failed"`（每次一条，带 orderId 和 error），或 `"response error"` + `"submit/physical/v2"`（带 SO 原始响应）。
+- Kibana 的 tpl / so 日志只保留约 11 天（12/10 查时最早到 11/29），超过时间的样例查不到，要让对方给近期样例。
+- 库存不足返回的是 `60004 指定仓库库存不足，请联系客服处理`，不是系统异常。
+
 ## wh_tpl_ship_record.status
 
 | 值 | 含义 | 写入方 |
