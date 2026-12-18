@@ -1,8 +1,14 @@
 ---
 name: gemini-web
-description: 用 Playwright 浏览器驱动已登录的 Gemini 网页版（gemini.google.com）提问、等答复并取回文本或生成图片。当用户说"让 Gemini 问/画/生成图片"、ask-gemini 额度耗尽或 429、需要网页端 Pro 出图时使用。触发词：Gemini 网页, gemini.google.com, Gemini Web, 让 Gemini 生成图片, 让 Gemini 画, 帮我问 Gemini, 问一下 Gemini
+description: 用 Playwright 浏览器驱动已登录的 Gemini 网页版（gemini.google.com）提问、等答复并取回文本或生成图片，把 Gemini 当模型用。当用户消息以 /gemini 或 !gemini 开头，或说"让 Gemini 问/画/生成图片"、ask-gemini 额度耗尽或 429、需要网页端 Pro 出图时使用。触发词：/gemini, !gemini, Gemini 网页, gemini.google.com, Gemini Web, 让 Gemini 生成图片, 让 Gemini 画, 帮我问 Gemini, 问一下 Gemini
 ---
 # Gemini Web 浏览器问答 / 出图
+
+## 触发词
+
+- **主触发词 `/gemini`**（全局命令 `~/.trae-cn/commands/gemini.md` 也指向本流程）：用户消息 `/gemini <问题>` → 直接走下面步骤，把 Gemini 的答复取回来贴给用户（标明来自 Gemini 网页版）。
+- `!gemini <问题>` 同样视为触发词（命令未注册或用户直接打字时生效）。
+- 没有触发词但用户说"让 Gemini 问/画/生成图片"也会按 description 自动命中本 skill。
 
 ## 为什么走这里
 
