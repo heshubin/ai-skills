@@ -107,4 +107,5 @@ open(r"<目标路径>.jpg", "wb").write(base64.b64decode(m.group(2)))
 - 不要替用户在页面上登录或输入密码；登录态失效时让用户自己在这个浏览器窗口里处理。
 - 未经用户同意，不要把公司内部敏感代码整段贴给网页端。
 - 选择器依赖 Gemini Web UI（`div[contenteditable="true"].ql-editor`、`user-query`、`message-content`）。改版失效时先 `browser_snapshot` / `evaluate` 重新定位，再把新选择器更新回本 skill。
+- **浏览器可能被其他 Trae/Kiro 会话共用**（它们用 isolatedContext 新开标签页做页面走查，会把 current tab 切走，表现为 `evaluate` 拿到别的 URL、`type` 报 selector does not match）。每次操作前用 `location.href` 或 `tabs list` 确认当前是 `gemini.google.com` 标签；不是就 `tabs select` 回我们的标签页再继续，不要误判为 Gemini 改版。2026-12-19 实测被切到 `http://127.0.0.1:8125/...` 两次，select 回 0 号标签后恢复正常。
 - 运行时页面留在当次 Gemini 会话上，方便用户查看和继续；MCP 的 console 日志和 snapshot 落在 `C:\Users\Willi\.playwright-mcp`。
