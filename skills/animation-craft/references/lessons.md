@@ -24,3 +24,18 @@
 ### 可复用产出
 - 切帧脚本 → 本 skill `scripts/split_sheet.py`
 - 方法细节 → `references/technique-matrix.md`、`references/asset-pipeline.md`、`references/verification.md`
+
+## 2026-12-22 · 顶部欢迎问候光云（Ops×Tech 看板 Round 39–40，提示浮层与飞行同拍）
+
+**场景**：页头欢迎飞行后的问候提示（两行文案）要「出现在轨迹主要路径区域的天空、小米落位右上角时再消失，自然、不突兀、有高级感和亲切感」。
+
+### 做法
+1. **别把提示做成对话气泡**：去掉三角尖角，用圆角毛玻璃卡片 + `::before` 径向暖光晕（`radial-gradient(closest-side, 白→暖橙透明)` + `blur`）当「光云」，配暖白渐变底和暖色柔光阴影。
+2. **定位避开导航控件**：量出 `#tabs` / `#filterbar` 可见控件最右边缘 `safeRight`，`left = max(轨迹锚点 - bw/2, safeRight + 16)`，垂直夹在 `barBottom+4 .. bandH-bh-8`；轨迹锚点取右飞弧线参数 `trailAt≈0.56` 再向下 10px，让轨迹从气泡上方滑过而不是压字。
+3. **时间线与飞行/落位同拍**（用飞行常量推导，别写死）：`inStart = rightStart + 120`、`inDur≈460`，小米沿主路径滑过锚点前后凝成；`outStart = rightStart + rightDur - 160`、`outDur = endAt - outStart`，落位瞬间文字仍半透明可辨，随后随落位回弹完全散去。
+4. **呼吸感**：两行文案错峰 `hi = smooth(pin*1.5)`、`sub = smooth((t - inStart - 130) / inDur)`；入场 `blur 6→0 + scale .7→1（easeOutBack）+ 上移 15px`；悬停 `driftX 18 / riseY -8` + `sin` 微起伏；消散 `blur→5 + scale 1.045 + 上浮 10px`，3 个小光点按 `sin(π·p)` 亮起并向上轻扬（dy 为负）。
+5. **验证**：冻结逐帧拼图（1.5× 放大 2 列）逐张看「模糊→清晰→半透明→消失」；自然播放 100ms 采样确认落位时 opacity；三视口（1536/1100/1038）`getBoundingClientRect` 与控件求交 `hit` 为空；减弱动效/清理/Console 回归。
+
+### 注意
+- 窄屏筛选控件占满左侧时，落位点（tx）可能比气泡更靠左，气泡只能落在控件右侧留白——先量再定，不要硬压控件。
+- 改完样式立刻截图可能取到上一帧合成，evaluate 后等 90–200ms 再截图。
