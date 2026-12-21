@@ -70,7 +70,7 @@ kiro-knowledge\
 | op-create-template.md | WMS | auto | tech-team OP 创建模板（API key 走环境变量） |
 | android-app-testing.md | WMS | auto | WMS/Picking App 打包、Metro、logcat、Appium 登录 SOP |
 
-## Skill 索引（26 个）
+## Skill 索引（27 个）
 
 | skill | 层级 | inclusion | 一句话用途 |
 |---|---|---|---|
@@ -100,6 +100,7 @@ kiro-knowledge\
 | wms-batch-priority-guide | WMS | skill | batch_priority 三层来源（自动 / 订单优先级 / Central ↑）、生产几百万值的读法、选批排序坑、二期分层排序方案（来自 OP-40026 调研） |
 | wms-picking-task-rollback | WMS | skill | 撤销误领的拣货任务：普通 / 单 Zone / 跨 Zone 场景判断，领取写入表清单，带状态守卫和期望行数的生产脚本（跨 Zone 退回待领取，不删 Task） |
 | gemini-web | 通用 | skill | Playwright 浏览器驱动已登录的 Gemini 网页版提问、等答复、取回文本或生成的图片（API 出图 429 时用） |
+| animation-craft | 通用 | skill | 网页/App 动画与动效方法论：按环境选型矩阵（CSS/WAAPI/rAF/Canvas/WebGL/Rive/视频…）、AI 绿幕帧条素材管线与切帧脚本、按需加载性能、冻结逐帧验证、踩坑库；不局限单一技术，做完新任务追加经验 |
 
 skill 需要的环境变量：`WMS_APP_USER`、`WMS_APP_PASSWORD`、`WMS_DEVICE_UDID`、可选的 `WMS_SCREENSHOT_DIR`（wms-app-login，不设时截图写到当前目录下的 `docs\tmp\wms_test`）、`OPENPROJECT_API_KEY`（pd-meeting-doc、op-create-template）、`ELASTICSEARCH_AUTHORIZATION` / `KIBANA_AUTHORIZATION`（api-traffic-surge）。真值通过 yami-skills 的 account-password-query 获取，用户级环境变量设置一次即可。
 
